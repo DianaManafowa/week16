@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Форма регистрации</title>
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Регистрация пользователя</h1>
+      <form id="registrationForm">
+        <!-- Поле имени -->
+        <div class="form-group">
+          <label for="name">Имя:</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Введите ваше имя"
+            required
+            pattern="[A-Za-zА-Яа-яЁё\s]{2,20}"
+            title="Только буквы и пробелы (2-20 символов)"
+          />
+          <span class="error-message"></span>
+        </div>
+
+        <!-- Поле email -->
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Введите ваш email"
+            required
+          />
+          <span class="error-message"></span>
+        </div>
+
+        <!-- Поле возраста -->
+        <div class="form-group">
+          <label for="age">Возраст:</label>
+          <input
+            type="number"
+            id="age"
+            name="age"
+            placeholder="Введите ваш возраст"
+            required
+            min="1"
+            max="120"
+          />
+          <span class="error-message"></span>
+        </div>
+
+        <!-- Поле пола -->
+        <div class="form-group">
+          <label>Пол:</label>
+          <div class="radio-group">
+            <label
+              ><input type="radio" name="gender" value="male" required />
+              Мужской</label
+            >
+            <label
+              ><input type="radio" name="gender" value="female" />
+              Женский</label
+            >
+          </div>
+          <span class="error-message"></span>
+        </div>
+
+        <!-- Поле профессии -->
+        <div class="form-group">
+          <label for="profession">Профессия:</label>
+          <select id="profession" name="profession" required>
+            <option value="" disabled selected>Выберите профессию</option>
+            <option value="doctor">Врач</option>
+            <option value="programmer">Программист</option>
+            <option value="teacher">Учитель</option>
+            <option value="designer">Дизайнер</option>
+            <option value="engineer">Инженер</option>
+            <option value="sales">Продавец</option>
+            <option value="other">Другое</option>
+          </select>
+          <span class="error-message"></span>
+        </div>
+
+        <!-- Поле пароля -->
+        <div class="form-group">
+          <label for="password">Пароль:</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Введите пароль"
+            required
+            minlength="8"
+            pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$"
+            title="Минимум 8 символов, 1 заглавная, 1 строчная буква и 1 цифра"
+          />
+          <span class="error-message"></span>
+        </div>
+
+        <!-- Чекбокс согласия -->
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="agree" name="agree" required />
+          <label for="agree">Я согласен на обработку персональных данных</label>
+          <span class="error-message"></span>
+        </div>
+
+        <!-- Кнопка отправки -->
+        <button type="submit" id="submitBtn" disabled>
+          Зарегистрироваться
+        </button>
+      </form>
+    </div>
+    <script src="./assets/script.js"></script>
+  </body>
+</html>
